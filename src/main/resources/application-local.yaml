@@ -2,13 +2,17 @@ server:
   port: 8088
 
 spring:
-  codec:
-    max-in-memory-size: 10MB
+  http:
+    codecs:
+      max-in-memory-size: 10MB
 
   webflux:
     multipart:
-      max-file-size: 50MB
-      max-request-size: 200MB
+      max-disk-usage-per-part: 50MB
+      max-parts: 4
 
 storage:
   root-path: ./.requests/data
+
+upload:
+  key: local-upload-key
