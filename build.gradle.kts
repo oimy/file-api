@@ -1,8 +1,8 @@
 plugins {
-	kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.4.21"
     kotlin("plugin.spring") version "2.4.21"
-	id("org.springframework.boot") version "4.2.1"
-	id("io.spring.dependency-management") version "1.1.7"
+    id("org.springframework.boot") version "4.2.1"
+    id("io.spring.dependency-management") version "1.1.7"
     jacoco
 }
 
@@ -10,13 +10,13 @@ group = "soia"
 version = "0.0.1-SNAPSHOT"
 
 java {
-	toolchain {
-		languageVersion = JavaLanguageVersion.of(21)
-	}
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
 }
 
 repositories {
-	mavenCentral()
+    mavenCentral()
 }
 
 dependencies {
@@ -39,11 +39,16 @@ dependencies {
 }
 
 kotlin {
-	compilerOptions {
-		freeCompilerArgs.addAll("-Xjsr305=strict")
-	}
+    compilerOptions {
+        freeCompilerArgs.addAll("-Xjsr305=strict")
+    }
 }
 
 tasks.withType<Test> {
-	useJUnitPlatform()
+    useJUnitPlatform()
 }
+
+tasks.named("jar") {
+    enabled = false
+}
+
