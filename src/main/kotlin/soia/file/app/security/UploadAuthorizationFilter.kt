@@ -9,7 +9,6 @@ import org.springframework.stereotype.Component
 import org.springframework.web.server.ServerWebExchange
 import org.springframework.web.server.WebFilter
 import org.springframework.web.server.WebFilterChain
-import org.springframework.web.util.pattern.PathPatternParser
 import reactor.core.publisher.Mono
 import java.security.MessageDigest
 
@@ -24,10 +23,6 @@ class UploadAuthorizationFilter(
 ) :
     WebFilter {
 
-    companion object {
-        private val UPLOAD_PATH = PathPatternParser.defaultInstance.parse("/images/**")
-    }
-
     private val serverUploadKey = uploadProperties.key.toByteArray()
 
     override fun filter(exchange: ServerWebExchange, chain: WebFilterChain): Mono<Void> {
@@ -39,8 +34,9 @@ class UploadAuthorizationFilter(
         return exchange.response.setComplete()
     }
 
+    // 업로드 경로가 추가될 때 검사가 빠지지 않도록, 경로와 관계없이 모든 POST를 업로드로 취급합니다.
     private fun isUpload(request: ServerHttpRequest): Boolean =
-        request.method == HttpMethod.POST && UPLOAD_PATH.matches(request.path.pathWithinApplication())
+        request.method == HttpMethod.POST
 
     private fun isAuthorized(request: ServerHttpRequest): Boolean =
         request.headers.getFirst(HttpHeaders.AUTHORIZATION)
